@@ -1,0 +1,84 @@
+
+export default function App() { const [nome, setNome] = React.useState(""); const [pergunta, setPergunta] = React.useState(""); const [resposta, setResposta] = React.useState("Olá! Qual é o seu nome?"); const [ouvindo, setOuvindo] = React.useState(false);
+
+const responder = () => { if (!nome) { setResposta("Primeiro me diga seu nome 😊"); return; }
+
+const texto = pergunta.toLowerCase();
+
+if (texto.includes("oi") || texto.includes("olá")) {
+  setResposta(`Olá ${nome}, como posso ajudar você hoje?`);
+} else if (texto.includes("horas")) {
+  setResposta(`Agora são ${new Date().toLocaleTimeString()}`);
+} else if (texto.includes("data")) {
+  setResposta(`Hoje é ${new Date().toLocaleDateString()}`);
+} else if (texto.includes("seu nome")) {
+  setResposta("Eu sou sua assistente virtual inteligente 😄");
+} else if (texto.includes("tudo bem")) {
+  setResposta(`Estou ótima ${nome}! E você?`);
+} else if (texto.includes("quem criou você")) {
+  setResposta("Fui criada para ajudar você no dia a dia 🚀");
+} else {
+  setResposta(`Desculpe ${nome}, ainda estou aprendendo essa resposta.`);
+}
+
+setPergunta("");
+
+};
+
+const ativarAssistente = () => { setOuvindo(true);
+
+setTimeout(() => {
+  setOuvindo(false);
+  responder();
+}, 1500);
+
+};
+
+return ( <div className="min-h-screen bg-black flex items-center justify-center p-4"> <div className="bg-zinc-900 text-white rounded-3xl shadow-2xl p-6 w-full max-w-md text-center border border-zinc-700"> <div className="flex justify-center mb-4"> <div className="w-24 h-24 rounded-full bg-blue-500 flex items-center justify-center text-5xl animate-pulse"> 🎤 </div> </div>
+
+<h1 className="text-3xl font-bold mb-2">
+      Assistente IA
+    </h1>
+
+    <p className="text-zinc-400 mb-6">
+      Sua assistente inteligente pessoal
+    </p>
+
+    <input
+      type="text"
+      placeholder="Digite seu nome"
+      value={nome}
+      onChange={(e) => setNome(e.target.value)}
+      className="w-full mb-4 p-3 rounded-2xl bg-zinc-800 border border-zinc-700 focus:outline-none"
+    />
+
+    <input
+      type="text"
+      placeholder="Faça uma pergunta"
+      value={pergunta}
+      onChange={(e) => setPergunta(e.target.value)}
+      className="w-full mb-4 p-3 rounded-2xl bg-zinc-800 border border-zinc-700 focus:outline-none"
+    />
+
+    <button
+      onClick={ativarAssistente}
+      className="w-full bg-blue-500 hover:bg-blue-600 transition py-4 rounded-2xl text-lg font-bold"
+    >
+      {ouvindo ? "Ouvindo..." : "Falar com assistente"}
+    </button>
+
+    <div className="mt-6 bg-zinc-800 rounded-2xl p-4 min-h-[100px] flex items-center justify-center">
+      <p className="text-lg">{resposta}</p>
+    </div>
+
+    <div className="mt-5 text-sm text-zinc-500">
+      • Responde perguntas básicas
+      <br />
+      • Guarda seu nome
+      <br />
+      • Interface simples e moderna
+    </div>
+  </div>
+</div>
+
+); }
